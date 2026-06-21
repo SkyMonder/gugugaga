@@ -5,6 +5,11 @@ const app = express();
 // Доверяем прокси (Render)
 app.set('trust proxy', true);
 
+// Health-check для Render
+app.get('/healthx', (req, res) => {
+  res.status(200).send('OK');
+});
+
 // Раздаём статические файлы из папки public
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -30,7 +35,7 @@ app.all('*', (req, res, next) => {
   console.log(JSON.stringify(clientData, null, 2));
   console.log('==============================');
 
-  next(); // передаём управление дальше (отдаст index.html)
+  next();
 });
 
 // Запуск сервера
