@@ -1,0 +1,12 @@
+{
+  "name": "ip-logger",
+  "version": "1.0.0",
+  "description": "Логирует данные посетителя в консоль сервера",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
