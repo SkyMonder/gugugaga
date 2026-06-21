@@ -1,12 +1,15 @@
 const express = require('express');
+const path = require('path');
 const app = express();
 
-// Доверяем прокси (Render использует прокси)
+// Доверяем прокси (Render)
 app.set('trust proxy', true);
 
-// Обработчик ВСЕХ маршрутов (GET, POST и т.д.)
-app.all('*', (req, res) => {
-  // --- Собираем всю возможную информацию о клиенте ---
+// Раздаём статические файлы из папки public
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Логирование данных посетителя при любом запросе
+app.all('*', (req, res, next) => {
   const clientData = {
     'IP (req.ip)': req.ip,
     'IPs (req.ips)': req.ips,
@@ -22,14 +25,12 @@ app.all('*', (req, res) => {
     'Все заголовки': req.headers
   };
 
-  // --- Выводим ВСЁ в консоль сервера (увидишь в логах Render) ---
   console.log('==============================');
   console.log('Новый запрос:');
   console.log(JSON.stringify(clientData, null, 2));
   console.log('==============================');
 
-  // Отправляем простой ответ в браузер
-  res.send('<h1>OK</h1><p>Данные выведены в консоль сервера. Проверь логи Render.</p>');
+  next(); // передаём управление дальше (отдаст index.html)
 });
 
 // Запуск сервера
